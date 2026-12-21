@@ -1,0 +1,6 @@
+{
+  "name": "STCL Tender & Project Management System",
+  "description": "Enterprise Tender, Project Lifecycle, EMD/PBG Control, and Personal & Corporate Financial Analytics SaaS platform for Skill Tree Consulting Limited.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

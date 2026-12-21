@@ -1,0 +1,65 @@
+{
+  "entities": {
+    "Workspace": {
+      "title": "Workspace",
+      "description": "User-scoped STCL operations workspace holding tenders, EMDs, PBGs, projects, WBS activities, finance ledger, documents, goals, approvals, audit logs, RFP plans, and system settings as native Firestore maps and lists.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "UID of the authenticated Google user who owns this workspace."
+        },
+        "version": {
+          "type": "integer",
+          "description": "Schema version integer (>= 1)."
+        },
+        "darkMode": {
+          "type": "boolean",
+          "description": "Optional preferred UI theme flag."
+        },
+        "payload": {
+          "type": "object",
+          "description": "Native nested Firestore map of the STCL AppState."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Immutable server creation timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-update timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["ownerId", "version", "payload", "createdAt", "updatedAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Non-PII profile settings for an authenticated user.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "role": { "type": "string" },
+        "department": { "type": "string" },
+        "designation": { "type": "string" },
+        "darkMode": { "type": "boolean" },
+        "biometricEnabled": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "role", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/workspaces/{userId}": {
+      "schema": { "$ref": "#/entities/Workspace" },
+      "description": "Primary per-user cloud sync workspace document keyed by Firebase Auth UID."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Per-user non-PII preferences and profile document."
+    }
+  }
+}
